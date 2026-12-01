@@ -1,0 +1,12 @@
+# Secrets — never commit a real key
+.env
+# Generated output from the web UI
+output/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+# Test artefacts
+tests/out/

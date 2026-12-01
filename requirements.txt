@@ -1,0 +1,3 @@
+matplotlib
+numpy
+openai  # optional: only needed if you want the `openai` package; llm.py uses stdlib urllib and works without it
