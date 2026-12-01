@@ -64,6 +64,19 @@ endpoint with model `gpt-4o-mini`, asking for a JSON visual plan. If the key
 is missing or the request fails, the local parser is used instead — the tool
 never crashes for lack of a key.
 
+### Waffle grids (one square per run)
+
+![Waffle — tool overload, 80 of 100 finished](demo/paragraphs/overload_finished.png)
+
+`src/text_to_visuals/waffle.py` renders a waffle grid: one rounded square
+per run, in recorded order, with a legend. It needs the real per-run
+sequence — see `demo/sequences.json` (extracted from the experiment
+`.jsonl` files). If only an aggregate is known, build an ordered sequence
+and label it aggregate-only. Run `python3 demo/paragraphs.py` for the
+paragraph-by-paragraph demo (`demo/paragraphs.html`): a flowchart for the
+intro, waffles for every experiment paragraph, and the bar chart as the
+conclusion summary.
+
 ## Demo results
 
 Source: `demo/report.md` — the breaking-agent report. The agent is a

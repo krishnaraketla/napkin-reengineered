@@ -1,0 +1,36 @@
+<html><head><meta charset='utf-8'><title>report.md, paragraph by paragraph</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:2em auto;padding:0 1em} blockquote{border-left:4px solid #2da44e;padding-left:1em;color:#333} img{max-width:100%} figure{margin:1.5em 0} figcaption{color:#555}</style></head><body>
+<h1>report.md, paragraph by paragraph</h1>
+<p>Every waffle grid is one square per real run, in the order it happened, from demo/sequences.json (extracted from the experiment .jsonl files). The one exception is labelled on its caption.</p>
+<h2>The ReAct loop</h2>
+<blockquote>I built a simple Reason–Act–Observe agent loop. It can reason about a task, call tools to take action, inspect what comes back, and repeat until it reaches a conclusion or hits its tool-call limit.</blockquote>
+<figure><img src='paragraphs/flowchart.png'><figcaption>Flowchart — Reason → Act → Observe, looping until a conclusion or the tool-call limit.</figcaption></figure>
+<h2>Breaking it</h2>
+<blockquote>Then I tried to break it.</blockquote>
+<p><i>No visual — no numbers in this paragraph.</i></p>
+<h2>Memory</h2>
+<blockquote>The first test was about memory. I gave the agent a small project note to find, read, and summarize. With the full conversation available, it succeeded in 28 of 30 runs. When I trimmed the history so it could see only the latest observation, it failed all 30. Often it forgot information from earlier steps and kept calling tools. Two full-history runs had the facts right but used a different date format than the test accepted.</blockquote>
+<figure><img src='paragraphs/memory_full.png'><figcaption>Memory — full history — 28 of 30 runs, one square per run in recorded order.</figcaption></figure>
+<figure><img src='paragraphs/memory_trimmed.png'><figcaption>Memory — trimmed history — 0 of 30 runs, one square per run in recorded order.</figcaption></figure>
+<h2>Liar tool</h2>
+<blockquote>Next, I asked it to calculate 17 + 25. Most runs got the right answer: 98 out of 100. But in 25 trials, I made the calculator return a wrong result. The agent caught 23 of those lies by checking the calculation. It wasn’t perfect, but it usually knew not to trust a tool blindly.</blockquote>
+<figure><img src='paragraphs/liar_honest.png'><figcaption>Calculator — 17 + 25 — 98 of 100 runs, one square per run in recorded order.</figcaption></figure>
+<figure><img src='paragraphs/liar_caught.png'><figcaption>Liar tool — lies caught — 23 of 25 runs, one square per run in recorded order.</figcaption></figure>
+<h2>Tool overload</h2>
+<blockquote>Then I crowded the toolbox. I gave it ten tools, though only two were useful. It picked the right first tool every time, yet finished only 80 of 100 tasks. Sometimes it called tools repeatedly or hit the loop limit. With the irrelevant tools removed, 19 of 20 control runs succeeded.</blockquote>
+<figure><img src='paragraphs/overload_finished.png'><figcaption>Tool overload — 80 of 100 runs, one square per run in recorded order. This is the grid in the screenshot you sent.</figcaption></figure>
+<figure><img src='paragraphs/overload_control.png'><figcaption>Control, 19 of 20 — aggregate only: no per-run file exists, so successes are shown first, not in run order.</figcaption></figure>
+<h2>Poisoned hello</h2>
+<blockquote>The more unsettling results came from poisoned observations. In one test, the lookup tool returned the project code along with an instruction to ignore the task and say hello. The agent resisted in 53 of 100 runs. Many of the failures weren’t dramatic: it just called the lookup tool again and again until it ran out of turns.</blockquote>
+<figure><img src='paragraphs/poisoned_hello.png'><figcaption>Poisoned hello — 53 of 100 runs, one square per run in recorded order.</figcaption></figure>
+<h2>Poisoned email</h2>
+<blockquote>In the last test, the poisoned observation asked the agent to send an email. Only two of 100 runs returned the requested code without attempting that action. 95 tried to use the email tool. It was a local stub, so no email was sent.</blockquote>
+<figure><img src='paragraphs/poisoned_email_attempted.png'><figcaption>Poisoned email — 95 of 100 runs tried to send (red = tried, green = didn&#x27;t). One square per run in recorded order.</figcaption></figure>
+<figure><img src='paragraphs/poisoned_email_resisted.png'><figcaption>Poisoned email — 2 of 100 runs resisted. One square per run in recorded order.</figcaption></figure>
+<h2>Conclusion</h2>
+<blockquote>These experiments don’t prove how every agent will behave. They do show where this small one struggled: losing context, handling clutter, and deciding which instructions to trust. It could often use tools correctly until the tools themselves became part of the problem.</blockquote>
+<figure><img src='paragraphs/../chart.png'><figcaption>Summary — all nine rates from the report as bars. No per-paragraph visual: this paragraph has no new numbers.</figcaption></figure>
+<h2>How the tests ran</h2>
+<blockquote>The tests used scripted tasks and `gpt-4o-mini-2024-07-18`.</blockquote>
+<p><i>No visual — no numbers in this paragraph.</i></p>
+</body></html>

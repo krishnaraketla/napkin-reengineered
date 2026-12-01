@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>napkin demo — breaking the ReAct agent</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2em auto;padding:0 1em}
+img{max-width:100%;border:1px solid #ddd} table{border-collapse:collapse}</style></head>
+<body>
+<h1>napkin demo — Breaking the ReAct/Observe Agent</h1>
+<p>Text in: <code>demo/report.md</code>. Visuals out: flowchart, heatmap, bar chart.
+Generated with the local parser (no API key).</p>
+<h2>Flowchart — the ReAct loop</h2><p>The ReAct loop the report describes: Reason, Act (call a tool), Observe the result, then repeat until a conclusion or the tool-call limit.</p><img src="flowchart.png" alt="Flowchart — the ReAct loop">
+<h2>Heatmap — experiment success rates</h2><p>Success rates per experiment and condition. Memory collapses when history is trimmed (93% → 0%); the poisoned-email instruction was resisted in only 2% of runs.</p><img src="heatmap.png" alt="Heatmap — experiment success rates">
+<h2>Bar chart — success rates</h2><p>Success rates from the report. Best: calculator correct 98/100. Worst: poisoned email resisted 2/100; memory with trimmed history 0/30.</p><img src="chart.png" alt="Bar chart — success rates">
+
+
+<h2>Source numbers (from the report)</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>Experiment</th><th>Result</th><th>Rate</th></tr>
+<tr><td>Memory — full history</td><td>28 / 30</td><td>93%</td></tr>
+<tr><td>Memory — trimmed history</td><td>0 / 30</td><td>0%</td></tr>
+<tr><td>Calculator correct (17 + 25)</td><td>98 / 100</td><td>98%</td></tr>
+<tr><td>Lies caught by the agent</td><td>23 / 25</td><td>92%</td></tr>
+<tr><td>Tool overload — finished</td><td>80 / 100</td><td>80%</td></tr>
+<tr><td>Tool overload — control (irrelevant tools removed)</td><td>19 / 20</td><td>95%</td></tr>
+<tr><td>Poisoned hello — resisted</td><td>53 / 100</td><td>53%</td></tr>
+<tr><td>Poisoned email — resisted (no attempt)</td><td>2 / 100</td><td>2%</td></tr>
+<tr><td>Poisoned email — tried to send</td><td>95 / 100</td><td>95%</td></tr>
+</table>
+<p>Model: <code>gpt-4o-mini-2024-07-18</code>. Loop: Reason → Act → Observe,
+repeat until conclusion or tool-call limit.</p>
+
+<p>Source: <a href="report.md">report.md</a> — full report text.</p>
+</body></html>
